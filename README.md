@@ -1,16 +1,31 @@
-# React + Vite
+# PulseWorks-AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + Tailwind CSS + shadcn/ui-style components, React Hook Form + Zod, React Router DOM, Axios.
 
-Currently, two official plugins are available:
+## Run it
+```bash
+npm install
+npm run dev      # opens http://localhost:5173
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Push to GitHub (Task 1)
+```bash
+git init
+git add .
+git commit -m "Initial PulseWorks-AI project structure"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+Later tasks: commit and push after each one (`git add . && git commit -m "Task N: ..." && git push`).
 
-## React Compiler
+## Where each task lives
+| Task | Files |
+|---|---|
+| 1 System Banner | `src/components/SystemBanner.jsx` (used in `layouts/AppLayout.jsx`), `.gitignore` |
+| 2 Landing / Login / Register | `pages/Landing.jsx`, `pages/Login.jsx`, `pages/Register.jsx`, `components/ui/*` |
+| 3 + 4 Create Task form (RHF + Zod) | `pages/CreateTask.jsx` — open DevTools Console to see submitted data |
+| 5 Routing | `App.jsx`, `layouts/*` |
+| 6 Axios + Mock API | `api/client.js`, `api/useFetch.js`, `pages/Dashboard.jsx`, `pages/Team.jsx` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Images are in `src/assets/` (`hero.svg` on the landing page, `auth.svg` on login/register). Swap them for your own files with the same names.

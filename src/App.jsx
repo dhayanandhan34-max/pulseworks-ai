@@ -1,62 +1,77 @@
 
-function App() {
-  return (
-    <div className="min-h-screen bg-[#f1f0e9] flex items-center justify-center px-5">
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 
-      <div className="w-full max-w-[400px] bg-[#fffefa] rounded-[28px] px-8 py-10 shadow-sm">
+import PublicLayout from "@/layouts/PublicLayout";
+import AppLayout from "@/layouts/AppLayout";
 
-        <h1 className="text-2xl font-semibold text-[#263b32]">
-          PulseWorks AI
-        </h1>
+import Landing from "@/pages/Landing";
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
+import Dashboard from "@/pages/Dashboard";
+import CreateTask from "@/pages/CreateTask";
+import Team from "@/pages/Team";
+import NotFound from "@/pages/NotFound";
 
-        <p className="text-sm text-gray-500 mt-2 mb-8">
-          Welcome back. Sign in to continue.
-        </p>
+import { getCurrentUser } from "@/lib/auth";
 
-        <div className="mb-5">
-          <label className="text-sm text-[#34483d] block mb-2">
-            Email address
-          </label>
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
 
-          <input
-            type="email"
-            placeholder="Enter your email"
-            className="w-full rounded-full border border-[#d8ded5] bg-[#fafaf6] px-5 py-3 text-sm outline-none focus:border-[#526d5b]"
-          />
-        </div>
+  useEffect(() => {
+    if (hash) {
+      document.querySelector(hash)?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
-        <div className="mb-4">
-          <label className="text-sm text-[#34483d] block mb-2">
-            Password
-          </label>
-
-          <input
-            type="password"
-            placeholder="Enter your password"
-            className="w-full rounded-full border border-[#d8ded5] bg-[#fafaf6] px-5 py-3 text-sm outline-none focus:border-[#526d5b]"
-          />
-        </div>
-
-        <div className="text-right mb-7">
-          <a href="#" className="text-sm text-[#526d5b]">
-            Forgot password?
-          </a>
-        </div>
-
-        <button className="w-full rounded-full bg-[#344f40] text-white py-3 text-sm hover:bg-[#263b32] transition">
-          Sign in
-        </button>
-
-        <p className="text-center text-sm text-gray-500 mt-7">
-          Don't have an account?
-          <a href="#" className="text-[#344f40] font-semibold ml-1">
-            Sign up
-          </a>
-        </p>
-
-      </div>
-    </div>
-  )
+  return null;
 }
 
-export default App
+function ProtectedRoute({ children }) {
+  const user = getCurrentUser();
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollToTop />
+
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<Landing />} />
+        </Route>
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/app"
+          element={
+            <ProtectedRoute>
+              <AppLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="tasks/new" element={<CreateTask />} />
+          <Route path="team" element={<Team />} />
+        </Route>
+
+        <Route
+          path="/dashboard"
+          element={<Navigate to="/app" replace />}
+        />
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
+  );
+}

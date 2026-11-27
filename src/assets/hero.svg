@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" role="img" aria-label="A team task board with a heartbeat line running across it">
+  <rect x="8" y="8" width="544" height="444" rx="22" fill="#12372a"/>
+  <rect x="32" y="32" width="496" height="44" rx="10" fill="#1f5a43"/>
+  <circle cx="54" cy="54" r="7" fill="#f1c84b"/><circle cx="78" cy="54" r="7" fill="#f4f6f1" opacity=".5"/><circle cx="102" cy="54" r="7" fill="#f4f6f1" opacity=".5"/>
+  <rect x="380" y="46" width="124" height="16" rx="8" fill="#f4f6f1" opacity=".25"/>
+  <!-- columns -->
+  <g>
+    <rect x="32" y="96" width="152" height="332" rx="12" fill="#194a38"/>
+    <rect x="204" y="96" width="152" height="332" rx="12" fill="#194a38"/>
+    <rect x="376" y="96" width="152" height="332" rx="12" fill="#194a38"/>
+    <rect x="46" y="110" width="60" height="10" rx="5" fill="#f4f6f1" opacity=".7"/>
+    <rect x="218" y="110" width="84" height="10" rx="5" fill="#f4f6f1" opacity=".7"/>
+    <rect x="390" y="110" width="70" height="10" rx="5" fill="#f4f6f1" opacity=".7"/>
+  </g>
+  <!-- cards col 1 -->
+  <rect x="46" y="136" width="124" height="74" rx="9" fill="#f4f6f1"/>
+  <rect x="58" y="150" width="86" height="8" rx="4" fill="#12372a"/><rect x="58" y="166" width="58" height="6" rx="3" fill="#12372a" opacity=".35"/>
+  <rect x="58" y="184" width="34" height="14" rx="7" fill="#f1c84b"/>
+  <rect x="46" y="222" width="124" height="74" rx="9" fill="#f4f6f1"/>
+  <rect x="58" y="236" width="70" height="8" rx="4" fill="#12372a"/><rect x="58" y="252" width="90" height="6" rx="3" fill="#12372a" opacity=".35"/>
+  <rect x="58" y="270" width="34" height="14" rx="7" fill="#c9d6cb"/>
+  <rect x="46" y="308" width="124" height="60" rx="9" fill="#f4f6f1" opacity=".55"/>
+  <!-- cards col 2 -->
+  <rect x="218" y="136" width="124" height="86" rx="9" fill="#f4f6f1"/>
+  <rect x="230" y="150" width="92" height="8" rx="4" fill="#12372a"/><rect x="230" y="166" width="70" height="6" rx="3" fill="#12372a" opacity=".35"/>
+  <rect x="230" y="198" width="34" height="14" rx="7" fill="#f1c84b"/>
+  <circle cx="318" cy="205" r="9" fill="#1f5a43"/>
+  <rect x="218" y="234" width="124" height="60" rx="9" fill="#f4f6f1" opacity=".55"/>
+  <!-- cards col 3 -->
+  <rect x="390" y="136" width="124" height="74" rx="9" fill="#f4f6f1"/>
+  <path d="M404 166l8 8 16-18" fill="none" stroke="#1f5a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="436" y="156" width="60" height="8" rx="4" fill="#12372a"/><rect x="436" y="172" width="40" height="6" rx="3" fill="#12372a" opacity=".35"/>
+  <rect x="390" y="222" width="124" height="60" rx="9" fill="#f4f6f1" opacity=".8"/>
+  <path d="M404 252l8 8 16-18" fill="none" stroke="#1f5a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- pulse line -->
+  <path d="M0 372h150l22-56 36 112 30-84 22 28h90l24-70 34 110 30-60 22 20h100" fill="none" stroke="#f1c84b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="478" cy="392" r="9" fill="#f1c84b"/><circle cx="478" cy="392" r="16" fill="#f1c84b" opacity=".25"/>
+</svg>
