@@ -1,165 +1,51 @@
-
-import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-
+import { useAuth } from "@/context/AuthContext";
 import AuthLayout from "@/layouts/AuthLayout";
 import FormField from "@/components/FormField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from "@/components/ui/card";
-
-import { loginUser } from "@/lib/auth";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { login } = useAuth();
+  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm({ defaultValues: { email: "", password: "" } });
 
-  const [serverError, setServerError] = useState("");
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting }
-  } = useForm({
-    defaultValues: {
-      email: "",
-      password: ""
-    }
-  });
-
-  function onSubmit(data) {
-    setServerError("");
-
-    const result = loginUser(data.email, data.password);
-
-    if (!result.success) {
-      setServerError(result.message);
-      return;
-    }
-
-    navigate("/app", { replace: true });
-  }
+  const onSubmit = async (data) => {
+    try {
+      await login(data.email, data.password);
+      navigate(location.state?.from || "/app", { replace: true });
+    } catch (e) { setError("root", { message: e.friendlyMessage || "Could not log in" }); }
+  };
 
   return (
-    <AuthLayout heading="Welcome back. Your team's week is waiting.">
-
+    <AuthLayout heading="Welcome back. Your tasks are waiting.">
       <Card>
         <CardHeader>
-          <CardTitle>Welcome back</CardTitle>
-          <CardDescription>
-            Sign in to continue to your PulseWorks workspace.
-          </CardDescription>
+          <CardTitle>Log in</CardTitle>
+          <CardDescription>Enter the email you signed up with.</CardDescription>
         </CardHeader>
-
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-
-          <CardContent className="space-y-5">
-
-            {location.state?.message && (
-              <div className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
-                {location.state.message}
-              </div>
-            )}
-
-            {serverError && (
-              <div
-                role="alert"
-                className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
-              >
-                {serverError}
-              </div>
-            )}
-
-            <FormField
-              id="email"
-              label="Email address"
-              error={errors.email?.message}
-            >
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@company.com"
-                autoComplete="email"
-                aria-invalid={!!errors.email}
-                {...register("email", {
-                  required: "Email address is required.",
-                  pattern: {
-                    value: /^\S+@\S+\.\S+$/,
-                    message: "Please enter a valid email address."
-                  }
-                })}
-              />
+          <CardContent className="space-y-4">
+            <FormField id="email" label="Email" error={errors.email?.message}>
+              <Input id="email" type="email" placeholder="you@company.com" aria-invalid={!!errors.email}
+                {...register("email", { required: "Enter your email", pattern: { value: /^\S+@\S+\.\S+$/, message: "That email doesn't look right" } })} />
             </FormField>
-
-            <FormField
-              id="password"
-              label="Password"
-              error={errors.password?.message}
-            >
-              <Input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                aria-invalid={!!errors.password}
-                {...register("password", {
-                  required: "Password is required."
-                })}
-              />
+            <FormField id="password" label="Password" error={errors.password?.message}>
+              <Input id="password" type="password" aria-invalid={!!errors.password}
+                {...register("password", { required: "Enter your password" })} />
             </FormField>
-
-            <div className="flex justify-end">
-              <Link
-                to="/forgot-password"
-                className="text-sm font-medium text-forest underline underline-offset-4"
-              >
-                Forgot password?
-              </Link>
-            </div>
-
+            {errors.root && <p role="alert" className="rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">{errors.root.message}</p>}
           </CardContent>
-
           <CardFooter className="flex-col items-stretch gap-4">
-
-            <Button
-              type="submit"
-              size="lg"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Signing in..." : "Sign in"}
-            </Button>
-
-            <p className="text-center text-sm text-ink/70">
-              Don't have an account?{" "}
-              <Link
-                to="/register"
-                className="font-semibold text-forest underline underline-offset-4"
-              >
-                Create an account
-              </Link>
-            </p>
-
+            <Button type="submit" size="lg" disabled={isSubmitting}>{isSubmitting ? "Logging in…" : "Log in"}</Button>
+            <p className="text-center text-sm text-ink/70">New here? <Link to="/register" className="font-semibold text-brand underline underline-offset-4">Sign up</Link></p>
           </CardFooter>
         </form>
       </Card>
-
-      <p className="mt-5 text-center text-sm">
-        <Link
-          to="/"
-          className="text-ink/60 hover:text-forest"
-        >
-          Back to home
-        </Link>
-      </p>
-
+      <p className="mt-4 text-center text-sm"><Link to="/" className="text-ink/60 hover:text-brand">Back to home</Link></p>
     </AuthLayout>
   );
 }

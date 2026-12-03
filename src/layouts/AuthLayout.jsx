@@ -5,13 +5,13 @@ import art from "@/assets/auth.svg";
 export default function AuthLayout({ heading, children }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1fr_1.1fr]">
-      <aside className="hidden flex-col justify-between bg-forest p-10 text-paper lg:flex">
+      <aside className="hidden flex-col justify-between bg-brand p-10 text-paper lg:flex">
         <Logo light />
         <div>
-          <img src={art} alt="Three teammates' tasks connected by a pulse line" className="mx-auto mb-8 w-full max-w-sm" />
+          <img src={art} alt="Three task cards, one for each teammate" className="mx-auto mb-8 w-full max-w-sm" />
           <p className="max-w-sm font-display text-3xl font-bold leading-tight">{heading}</p>
         </div>
-        <p className="text-sm text-paper/60">PulseWorks-AI</p>
+        <p className="text-sm text-paper/60">PulseWorks</p>
       </aside>
       <main className="flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-md">

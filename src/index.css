@@ -1,15 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body { @apply bg-paper font-sans text-ink antialiased; }
-  h1, h2, h3, h4 { @apply font-display tracking-tight; }
-  :focus-visible { outline: 2px solid #12372a; outline-offset: 2px; }
+  h1, h2, h3, h4 { @apply font-display; }
+  :focus-visible { outline: 2px solid #1e3a5f; outline-offset: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
-.beat { animation: beat 1.4s ease-in-out infinite; }

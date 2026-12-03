@@ -4,16 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#f4f6f1",
-        ink: "#1b1f1c",
-        forest: { DEFAULT: "#12372a", soft: "#1f5a43", tint: "#dfe9e1" },
-        butter: { DEFAULT: "#f1c84b", deep: "#e3b62f" },
-        line: "#d5dccf",
+        paper: "#faf7f2",
+        ink: "#1f2937",
+        brand: { DEFAULT: "#1e3a5f", soft: "#2c5282", tint: "#e3ebf5" },
+        sun: { DEFAULT: "#f28c28", deep: "#d9771a" },
+        line: "#e2dccf",
         danger: "#b3261e",
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
-        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        display: ['"Lexend"', "system-ui", "sans-serif"],
+        sans: ['"Source Sans 3"', "system-ui", "sans-serif"],
       },
     },
   },

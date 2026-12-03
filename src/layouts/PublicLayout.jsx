@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 const links = [
   { to: "/#features", label: "Features" },
-  { to: "/#why", label: "Why teams switch" },
+  { to: "/#why", label: "Why PulseWorks" },
 ];
 
 export default function PublicLayout() {
@@ -18,13 +18,13 @@ export default function PublicLayout() {
           <Logo />
           <ul className="hidden items-center gap-8 md:flex">
             {links.map((l) => (
-              <li key={l.label}><Link to={l.to} className="text-sm font-medium text-ink/75 hover:text-forest">{l.label}</Link></li>
+              <li key={l.label}><Link to={l.to} className="text-sm font-medium text-ink/75 hover:text-brand">{l.label}</Link></li>
             ))}
-            <li><Link to="/app" className="text-sm font-medium text-ink/75 hover:text-forest">Dashboard</Link></li>
+            <li><Link to="/app" className="text-sm font-medium text-ink/75 hover:text-brand">Dashboard</Link></li>
           </ul>
           <div className="hidden items-center gap-2 md:flex">
             <Button asChild variant="ghost"><Link to="/login">Log in</Link></Button>
-            <Button asChild><Link to="/register">Register</Link></Button>
+            <Button asChild><Link to="/register">Sign up</Link></Button>
           </div>
           <button className="rounded p-2 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X /> : <Menu />}
@@ -36,7 +36,7 @@ export default function PublicLayout() {
             <Link to="/app" onClick={() => setOpen(false)} className="block py-1 font-medium">Dashboard</Link>
             <div className="flex gap-2 pt-2">
               <Button asChild variant="outline" className="flex-1"><Link to="/login">Log in</Link></Button>
-              <Button asChild className="flex-1"><Link to="/register">Register</Link></Button>
+              <Button asChild className="flex-1"><Link to="/register">Sign up</Link></Button>
             </div>
           </div>
         )}
@@ -44,8 +44,8 @@ export default function PublicLayout() {
       <main className="flex-1"><Outlet /></main>
       <footer className="border-t border-line py-8 text-sm text-ink/60">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4">
-          <span>© {new Date().getFullYear()} PulseWorks-AI</span>
-          <span>Built for teams that ship on time.</span>
+          <span>© {new Date().getFullYear()} PulseWorks</span>
+          <span>Simple task tracking for small teams.</span>
         </div>
       </footer>
     </div>

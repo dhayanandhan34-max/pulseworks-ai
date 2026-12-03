@@ -1,47 +1,61 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { LogOut } from "lucide-react";
 import Logo from "@/components/Logo";
 import SystemBanner from "@/components/SystemBanner";
 import { pingApi } from "@/api/client";
+import Avatar from "@/components/Avatar";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 import { cn } from "@/lib/utils";
 
 const nav = [
   { to: "/app", label: "Dashboard", end: true },
-  { to: "/app/tasks/new", label: "New task" },
-  { to: "/app/team", label: "Team" },
+  { to: "/app/tasks", label: "Tasks" },
+  { to: "/app/tasks/new", label: "Add task" },
+  { to: "/app/team", label: "My team" },
 ];
 
 export default function AppLayout() {
   const [status, setStatus] = useState("checking");
+  const { notice } = useData();
+  const { user, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
+  const links = isAdmin ? [...nav, { to: "/app/accounts", label: "Accounts" }] : nav;
+  const signOut = () => { logout(); navigate("/login", { replace: true }); };
 
-  // Real status: ping the mock API once when the app shell loads.
+  // Real status: ask our own server (and its database) if it is alive.
   useEffect(() => {
     pingApi().then(() => setStatus("operational")).catch(() => setStatus("outage"));
   }, []);
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SystemBanner appName="PulseWorks-AI" environment={import.meta.env.MODE} status={status} />
+      <SystemBanner appName="PulseWorks" environment={import.meta.env.MODE} status={status} />
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Logo to="/app" />
           <nav className="flex flex-wrap items-center gap-1">
-            {nav.map((n) => (
+            {links.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end}
-                className={({ isActive }) => cn("rounded-md px-3 py-1.5 text-sm font-medium", isActive ? "bg-forest text-paper" : "text-ink/70 hover:bg-ink/5")}>
+                className={({ isActive }) => cn("rounded-md px-3 py-1.5 text-sm font-medium", isActive ? "bg-brand text-paper" : "text-ink/70 hover:bg-ink/5")}>
                 {n.label}
               </NavLink>
             ))}
-            <Link to="/login" className="ml-2 flex items-center gap-1 rounded-md px-3 py-1.5 text-sm text-ink/60 hover:bg-ink/5">
-              <LogOut size={15} /> Log out
+            <Link to="/app/profile" className="ml-2 flex items-center gap-2 rounded-md px-2 py-1 text-sm hover:bg-ink/5" aria-label="My profile">
+              <Avatar name={user?.name} src={user?.avatarUrl} size={28} />
+              <span className="hidden max-w-[8rem] truncate font-medium sm:inline">{user?.name}</span>
             </Link>
+            <button onClick={signOut} className="flex items-center gap-1 rounded-md px-3 py-1.5 text-sm text-ink/60 hover:bg-ink/5">
+              <LogOut size={15} /> Log out
+            </button>
           </nav>
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <Outlet context={{ status, setStatus }} />
       </main>
+      {notice && <div role="status" className="fixed bottom-5 right-5 z-40 rounded-lg bg-ink px-4 py-3 text-sm font-medium text-paper shadow-lg">{notice}</div>}
     </div>
   );
 }

@@ -5,8 +5,8 @@ const badgeVariants = cva("inline-flex items-center rounded-full px-2.5 py-0.5 t
   variants: {
     variant: {
       neutral: "bg-ink/10 text-ink/75",
-      good: "bg-forest-tint text-forest",
-      warn: "bg-butter/40 text-ink",
+      good: "bg-brand-tint text-brand",
+      warn: "bg-sun/40 text-ink",
       bad: "bg-danger/10 text-danger",
     },
   },
